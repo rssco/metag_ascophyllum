@@ -45,6 +45,7 @@ anvi-estimate-metabolism -c ${contigs} -p ${profile} -C HIQH_QUALITY_CHECKM --ma
 
 # Metabolic 
 ```bash
+#!/usr/bin/env bash
 for i in *R1*.fastq.gz; do echo $path${i%.gz},$path${i%R1.fastq.gz}R2.fastq; done | sed "s/host_removed_R1/1/g" | sed "s/host_removed_R2/2/g" > ../06_ANVIO/12_MAPPING_HIGH_QUALITY_MAGS/09_METABOLIC/list_pair_read.txt
 ```
 

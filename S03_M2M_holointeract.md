@@ -1,12 +1,13 @@
 # METAG2METABO
 
 ```bash
+#!/usr/bin/env bash
 for i in *; do mv $i ${i%.fna}.fa; done
 ```
 
 Contigs name in some fasta files are too long, contig id+length are mergee. I put letter do change name   
 ```bash
-
+#!/usr/bin/env bash
 number_to_letters() {
     local num=$1
     local letters=""
@@ -43,6 +44,7 @@ done
 
 Still too long for some... remove "MAG"
 ```bash
+#!/usr/bin/env bash
 #In 01_MAGS
 for i in *.fa; do cat $i | sed "s/MAG_//g" > ${i%-contigs.fa}-contigs_mod.fa; done 
 rm *-contigs.fa
@@ -50,6 +52,7 @@ for i in *-contigs_mod.fa; do mv $i ${i%-contigs_mod.fa}-contigs.fa; done
 ```
 
 ```bash
+#!/usr/bin/env bash
 #!/usr/bin/env bash
 #SBATCH --job-name=prokka
 #SBATCH --partition long
@@ -72,6 +75,7 @@ prokka ${input} --outdir ${output}/$(basename ${input%-contigs.fa}) --prefix $(b
 
 /!\ M2M requires to have gbk + fasta files in the same folder + having "Genus species" and "db_ref" in the GBK files. 
 ```bash
+#!/usr/bin/env bash
 srun --pty bash
 #in 02_PROKKA
 for i in *; do mkdir ../03_GFF/$i ; done
@@ -90,6 +94,7 @@ for i in *; do mv $i/${i}_mod.gbk $i/${i%_mod.gbk}.gbk; done
 
 M2M
 ```bash
+#!/usr/bin/env bash
 #!/usr/bin/env bash
 #SBATCH --job-name=m2m
 #SBATCH --partition long
@@ -132,6 +137,7 @@ singularity run -B ${path}:${path} m2m.sif m2m mincom -n ${output}/sbml/ -s ${se
 
 remove pair for holointeract
 ```bash
+#!/usr/bin/env bash
 awk 'BEGIN { FS=OFS="\t" }
 
 NR==1 {
@@ -172,6 +178,7 @@ NR==1 {
 
 change number for heatmap 
 ```r
+#!/usr/bin/env bash
 tab <- read.table("Desktop/matrix_Coralie_v2_04122025.txt", sep="\t", header=TRUE, row.names = 1)
 asco <- tab %>% dplyr::select(matches("Asco-*")) %>% mutate(across(everything(), ~ replace(., .==3, 2)))
 
@@ -185,6 +192,7 @@ write.table(all, "Desktop/matrix_Coralie_v3_05122025.tsv", sep="\t", quote=FALSE
 
 check quality 
 ```r
+#!/usr/bin/env bash
 cor <- read.table("Documents/ownCloud/19_Metagenomes/03_Holointeract/05_Mag_common_correspondance.csv", sep=",", header = TRUE)
 reactions <-  read.table("Documents/ownCloud/19_Metagenomes/03_Holointeract/06_Number_reactions_genes_all_mags_m2m.csv", sep=",", header = TRUE)
 tax <-  read.table("Documents/ownCloud/19_Metagenomes/01_Tables/09_asv_mag_correspondance_modules.tsv", sep="\t", header = TRUE)

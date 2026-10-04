@@ -68,11 +68,13 @@ E}.e${PBS_JOBID%.*} 2>&1
 
 STEP 4
 ```bash
+#!/usr/bin/env bash
 anvi-interactive -p phylogenomic-profile.db -t gtdbtk.bac120.user_msa.clean.fasta.contree --manual -P 9200
 ```
 
 STEP 5 
 ```bash
+#!/usr/bin/env bash
 tail -n +2 ../gtdbtk.bac120.summary.tsv | while read line; do
     NAME=`echo $line | awk -F" |;" '{print $1}'`
     PHYLUM=`echo $line | awk -F" |;" '{print $3}' | sed 's/.__//g'`
@@ -86,6 +88,7 @@ tail -n +2 ../gtdbtk.bac120.summary.tsv | while read line; do
 
 
 ```r
+#!/usr/bin/env bash
 common <- read.table("Desktop/mag_common.txt", sep="\t", header = FALSE)
 colnames(common) <- "MAG_names"
 common$common <- "MAG_common"
@@ -98,11 +101,13 @@ new %>% filter(common=="MAG_common") %>% count()
 ```
 
 ```bash
+#!/usr/bin/env bash
 anvi-import-misc-data -p phylogenomic-profile.db view_taxa_MAGs.txt --target-data-table items
 anvi-import-misc-data -p phylogenomic-profile.db view_taxa_MAGs.txt --target-data-table layers
 ```
 
 STEP 6
 ```bash
+#!/usr/bin/env bash
 anvi-interactive -p phylogenomic-profile.db -t gtdbtk.bac120.user_msa.clean.fasta.contree --manual -P 9200
 ```

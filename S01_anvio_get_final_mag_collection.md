@@ -26,7 +26,7 @@ anvi-run-workflow -w metagenomics -c /home/datawork-bioinfo-ss/projects/seabioz/
 
 ```
 
-anvio_wf.pbs
+What anvio_wf.pbs looks like
 ```bash
 
 __default__ :
@@ -94,7 +94,7 @@ anvi_import_taxonomy_for_genes :
        walltime : "24:00:00"
        memory : "20G"
 ```
-config_wf.json
+What aconfig_wf.json looks like
 ```bash
 {
     "samples_txt": "/home/datawork-bioinfo-ss/projects/seabioz/scripts/samples_wf.txt",
@@ -405,13 +405,13 @@ config_wf.json
 }
 ```
 
-fasta.txt
+what fasta.txt looks like
 ```bash
 #!/usr/bin/env bash
 name    path
 coassembly  /home/datawork-bioinfo-ss/projects/seabioz/01_COASSEMBLY/final.contigs.fa
 ```
-samples_wf.txt 
+what samples_wf.txt looks like
 ```bash
 #!/usr/bin/env bash
 sample  group   r1  r2

@@ -1,6 +1,7 @@
 # Key hub
 
 ```bash
+#!/usr/bin/env bash
 for i in `cat keyhub_names.tsv`; do echo $i $path/$i/$i-original_split_names.txt | sed "s/ /\t/g"; done
 
 for file in `cat split_keynames.tsv `; do   store_name=$(echo "$file" | awk -F'_' '{print $1"_"$2"_"$3}');   echo -e "$file\t$store_name"; done > split_keynames2.tsv  # for short name
@@ -36,7 +37,7 @@ anvi-import-collection ${input} -c ${contigs} -p ${profile} -C KEY_HUBS_MAGS
 
 
 ```bash
-3h 
+#!/usr/bin/env bash
 #collection table 
 contigs=/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/06_ANVIO/12_MAPPING_HIGH_QUALITY_MAGS/03_CONTIGS/DEREP_MAGS-contigs.db
 profile=/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/06_ANVIO/12_MAPPING_HIGH_QUALITY_MAGS/06_MERGED/PROFILE.db
@@ -51,6 +52,7 @@ awk -F'\t' 'BEGIN{OFS="\t"} NR==FNR { key[$1]; next } $1 in key { $2="KEY" } 1' 
 ```
 
 ```bash
+#!/usr/bin/env bash
 # Interactif, does not work on cluster. ~ running 
 srun --mem 30G --cpus-per-task 5 --time=05:00:00 --pty bash
 
@@ -67,6 +69,7 @@ anvi-compute-functional-enrichment-across-genomes -i ${genomes} -G ${groups} -o 
 ```
 
 ```bash
+#!/usr/bin/env bash
 anvi-script-gen-function-matrix-across-genomes -i keyhub_collection.tsv --annotation-source COG20_FUNCTION -O ../02_ENRICHMENT_FUNCTIONS/all_fonctions_keyhub.txt
 ```
 
@@ -118,6 +121,7 @@ pan=/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/06_ANVIO/12_MAPP
 ```
 
 ```bash
+#!/usr/bin/env bash
 # display pangenome with interactive 
 
 # on one terminal window
