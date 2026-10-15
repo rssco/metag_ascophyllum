@@ -1,5 +1,12 @@
+## Table of content
+[1. Remove host read](#Remove)  
+[2.  Co-assembly](#assembly)    
+- [Megahit](#megahit)   
+- [Spades](#spades)  
 
-# 1. Remove host read
+
+## 1. Remove host read <a name="Remove"></a>
+
 ```bash
 #!/usr/bin/env bash
 #SBATCH --job-name=bowtie
@@ -30,8 +37,8 @@ ${SLURM_CPUS_PER_TASK} -1 ${R1_out} -2 ${R2_out}
 
 
 
-# 2. Co-assembly 
-## Megagit
+# 2. Co-assembly <a name="assembly"></a>
+## Megahit <a name="megahit"></a>
 
 ```bash
 #!/usr/bin/env bash
@@ -59,7 +66,7 @@ megahit --continue --k-min 27 --k-max 127 --k-step 10 --continue -1 ${R1} -2 ${R
 ```
 
 
-## Spades
+## Spades <a name="spades"></a>
 ```bash
 
 #!/usr/bin/env bash
