@@ -67,6 +67,55 @@ megahit --continue --k-min 27 --k-max 127 --k-step 10 --continue -1 ${R1} -2 ${R
 
 
 ### Spades <a name="spades"></a>
+
+forward_reverse.yaml
+```bash
+   [
+      {
+        orientation: "rf",
+        type: "paired-end",
+        right reads: [
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_1_S5_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_2_S6_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_3_S7_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_4_S8_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_2_S1_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_3_S2_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_4_S3_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_5_S4_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_1_S9_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_2_S10_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_3_S11_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_5_S12_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_1_S13_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_2_S14_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_3_S15_host_removed_R1.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_4_S16_host_removed_R1.fastq.gz"
+        ],
+        left reads: [
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_1_S5_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_2_S6_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_3_S7_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/APR_4_S8_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_2_S1_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_3_S2_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_4_S3_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JAN_5_S4_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_1_S9_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_2_S10_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_3_S11_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/JUL_5_S12_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_1_S13_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_2_S14_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_3_S15_host_removed_R2.fastq.gz",
+                "/shared/projects/seabioz/finalresult/05_NOVASEQ_METAGENOMES/05_BOWTIE2/SEP_4_S16_host_removed_R2.fastq.gz"
+        ]
+
+      },
+    ]
+```
+
+
 ```bash
 
 #!/usr/bin/env bash
